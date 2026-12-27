@@ -1,0 +1,39 @@
+ARTHUR VPN - Dépôt de déploiement (connecté à Vercel, mises à jour automatiques)
+=================================================================
+
+Ce dossier contient seulement 2 fichiers à mettre dans un NOUVEAU dépôt GitHub :
+  - site.zip     → tout le site (HTML/CSS/JS), zippé
+  - vercel.json   → dit à Vercel de dézipper site.zip avant de publier
+
+POURQUOI UN SEUL FICHIER ZIP ?
+Pour que tu puisses mettre à jour le site en envoyant UN SEUL fichier (site.zip)
+à chaque fois, au lieu de renvoyer chaque fichier un par un. Vercel se charge de
+le dézipper automatiquement à chaque déploiement.
+
+ÉTAPE 1 — Créer le dépôt GitHub
+  1. Va sur github.com/new
+  2. Nom du dépôt : par exemple arthur-vpn-site (Public ou Privé, peu importe)
+  3. Ne coche rien d'autre, puis "Create repository"
+  4. "Add file" → "Upload files" → envoie les 2 fichiers de ce dossier
+     (site.zip et vercel.json) → "Commit changes"
+
+ÉTAPE 2 — Connecter Vercel à ce dépôt
+  1. Va sur vercel.com → connecte-toi avec "Continue with GitHub"
+  2. "Add New" → "Project"
+  3. Choisis le dépôt arthur-vpn-site → "Import"
+  4. Laisse "Other" comme Framework Preset (vercel.json fait le travail)
+  5. "Deploy"
+  6. Après ~30 secondes, ton lien apparaît : https://arthur-vpn-site.vercel.app
+
+MISES À JOUR FUTURES (par exemple après avoir changé les prix dans config.js)
+  1. Sur ton téléphone, modifie ton site localement (ou je te renvoie
+     un nouveau site.zip déjà prêt), puis sur le dépôt GitHub :
+  2. Ouvre le fichier site.zip existant → icône poubelle pour le supprimer,
+     OU utilise "Add file" → "Upload files" en renvoyant un fichier qui
+     s'appelle EXACTEMENT "site.zip" (GitHub proposera de le remplacer)
+  3. "Commit changes"
+  4. Vercel détecte automatiquement le nouveau commit et redéploie tout seul
+     en moins d'une minute, sans que tu aies à retourner sur Vercel.
+
+IMPORTANT : le fichier doit toujours s'appeler exactement "site.zip" à la
+racine du dépôt, sinon vercel.json ne le trouvera pas.
